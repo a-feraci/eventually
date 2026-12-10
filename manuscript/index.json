@@ -25,6 +25,13 @@
       "id": "chapter-one",
       "title": "The Life She Was Building",
       "path": "03-chapter-one.md",
+      "status": "saved",
+      "titleProvisional": true
+    },
+    {
+      "id": "chapter-two",
+      "title": "The Voice That Remembered Her",
+      "path": "04-chapter-two.md",
       "status": "planned",
       "titleProvisional": true
     }
