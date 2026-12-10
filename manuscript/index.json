@@ -1,0 +1,32 @@
+{
+  "workingTitle": "Eventually",
+  "previousWorkingTitle": "The Man Who Kept Tomorrow",
+  "status": "draft",
+  "sections": [
+    {
+      "id": "epigraph",
+      "title": "Epigraph",
+      "path": "00-epigraph.md",
+      "status": "saved"
+    },
+    {
+      "id": "eventually",
+      "title": "Eventually",
+      "path": "01-eventually.md",
+      "status": "saved"
+    },
+    {
+      "id": "prologue",
+      "title": "The Boy of Summer",
+      "path": "02-prologue.md",
+      "status": "pending"
+    },
+    {
+      "id": "chapter-one",
+      "title": "The Life She Was Building",
+      "path": "03-chapter-one.md",
+      "status": "planned",
+      "titleProvisional": true
+    }
+  ]
+}
