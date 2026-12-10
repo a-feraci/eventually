@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101115">
+  <meta name="description" content="An evolving dark mythological fairy tale.">
+  <title>Eventually | An Enchanted Book</title>
+  <link rel="icon" href="assets/moth.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261209a">
+  <script src="story.js?v=20261209a" defer></script>
+  <script src="reader-settings.js?v=20261209a" defer></script>
+  <script src="music-player.js?v=20261209a" defer></script>
+  <script src="script.js?v=20261209a" defer></script>
+  <script src="read-aloud.js?v=20261209a" defer></script><script src="header-player.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="chrome-header">
+    <a class="brand" href="#cover" id="brandHome" title="Return to the cover"><span class="brand-icon">☾</span><span>EVENTUALLY <small>A MYTHOLOGICAL TRAGEDY</small></span></a>
+    <div class="header-actions">
+      <button class="ui-btn" id="contentsToggle" aria-label="Table of contents" aria-controls="contentsDrawer" aria-expanded="false" title="Contents">☰</button>
+      <button class="ui-btn" id="dayNight" aria-label="Switch to night mode" aria-pressed="false" title="Day / night">☾</button>
+      <button class="ui-btn" id="readAloudButton" aria-label="Read this page aloud" aria-pressed="false" title="Read this page aloud"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button>
+      <button class="ui-btn" id="musicButton" aria-label="Soundtrack" aria-expanded="false" aria-controls="musicPopup" title="Soundtrack">♫</button>
+      <button class="ui-btn" id="settingsButton" aria-label="Reader settings" aria-haspopup="dialog" title="Reader settings">⚙</button>
+    </div>
+  <div id="musicPopup" class="music-popup" hidden><div class="music-popup-head"><strong>Atmospheres</strong><button id="closeMusic" aria-label="Close music player">✕</button></div><fieldset class="music-settings"><legend>The story’s soundtrack</legend><label class="setting-row" for="musicMode">Music journey</label><select id="musicMode"><option value="story">Follow the story’s mood</option><option value="playlist">Play the whole playlist</option><option value="track">Loop my chosen track</option></select><p id="musicNowPlaying" class="settings-note" role="status">Moonlit Garden</p><div class="music-controls"><button id="musicPrevious" type="button" aria-label="Previous music track">‹</button><button id="musicPlayPause" type="button">Play music</button><button id="musicNext" type="button" aria-label="Next music track">›</button></div><div id="musicPlaylist" class="music-playlist" role="group" aria-label="Fairytale music playlist"></div><label class="setting-row" for="musicVolume">Music volume <output id="musicVolumeValue">30%</output></label><input id="musicVolume" type="range" min="0" max="100" step="1" value="30"><p class="settings-note" id="musicHelp">Follow the story changes the music with each part. Choose a track to loop it, or listen to the playlist in order. Music starts only when you press Play.</p></fieldset></div></header>
+  <p class="narration-notice" id="narrationNotice" role="status" hidden></p>
+  <a class="skip-link" href="#main">Skip to the book</a>
+  <main class="stage" id="main">
+    <section class="book-shell" id="bookShell" aria-label="The interactive book">
+      <div class="book-cover-edge" aria-hidden="true"></div>
+      <div class="book" id="book" aria-live="polite"></div>
+      <div class="spine-glint" aria-hidden="true"></div>
+      <div class="page-curl" aria-hidden="true"></div>
+      <button id="bookmarkButton" class="bookmark-ribbon" aria-label="Bookmark this page" aria-pressed="false" title="Bookmark this page">✧</button>
+      <nav class="reader-nav" aria-label="Book page navigation">
+        <button id="previous" class="nav-btn" aria-label="Previous page">❮</button>
+        <div class="reader-progress"><div class="reader-progress__labels"><span id="locationLabel">Cover</span><span id="pageCount" aria-live="polite">0 / 0</span></div><div class="progress-track" role="progressbar" aria-label="Reading progress" id="progressTrack" aria-valuemin="0" aria-valuemax="100"><div id="progressFill" class="progress-fill"></div></div></div>
+        <button id="next" class="nav-btn" aria-label="Next page">❯</button>
+      </nav>
+    </section>
+  </main>
+  <aside class="drawer" id="contentsDrawer" role="dialog" aria-label="Table of contents" aria-modal="true" aria-hidden="true" inert>
+    <div class="drawer__inner"><div class="drawer__head"><p>✧ THE INDEX ✧</p><button id="closeDrawer" aria-label="Close table of contents">✕</button></div><h2>Table of<br><em>Contents</em></h2><section class="bookmarks-section" aria-labelledby="bookmarksTitle"><h3 id="bookmarksTitle">Your bookmarks</h3><p class="bookmark-help">Tap the ribbon on the book to save your page.</p><div id="bookmarkList"></div><p id="bookmarkStorageNote" class="bookmark-help">Saved on this device.</p></section><nav id="drawerLinks" class="drawer-links" aria-label="Chapters"></nav></div>
+  </aside>
+  <div class="veil" id="veil" hidden></div>
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+    <div class="dialog-head"><h2 id="settingsTitle">Your reading nook</h2><button id="closeSettings" aria-label="Close settings">✕</button></div>
+    <p class="settings-intro">Make the ancient pages your own.</p>
+    <div class="settings-preview" aria-label="Live book and text preview"><div class="preview-spread"><div class="preview-leaf preview-left"><span class="preview-moon" aria-hidden="true">☾</span></div><div class="preview-leaf preview-right"><div class="preview-copy"><p id="previewSample" contenteditable="true" role="textbox" aria-label="Preview sample text" spellcheck="false">Under a silver moon, a new story began.</p></div></div></div><p class="preview-caption">Live preview · tap the sample to edit it</p></div>
+    <div class="settings-controls">
+    <fieldset class="narration-settings"><legend>Read aloud</legend><p class="settings-note" id="readAloudHelp">Tap the speaker in the top bar to hear the open page. On a two-page spread, it reads left to right.</p><label class="setting-row" for="narrationVoice">Narrator voice</label><select id="narrationVoice"><option value="">Automatic English voice</option></select><label class="check-row"><input id="narrationAllVoices" type="checkbox"> Show all device voices</label><div class="voice-tools"><button id="narrationPreview" type="button">Try this voice</button><button id="refreshNarrationVoices" type="button">Refresh voices</button></div><p class="settings-note" id="voiceHelp">English narrators are shown first, with natural or enhanced voices first when available. <a href="https://support.apple.com/en-ph/guide/mac-help/mchlp2290/mac" target="_blank" rel="noopener noreferrer">Add voices on a Mac</a>, then refresh this list. Browser voice availability varies.</p><label class="setting-row" for="narrationRate">Reading speed <output id="narrationRateValue">1×</output></label><input id="narrationRate" type="range" min="0.6" max="1.4" step="0.1" value="1"><label class="check-row"><input id="narrationAutoAdvance" type="checkbox"> Keep reading and turn pages automatically</label><p class="settings-note">Continue through the book after pressing Play. Turn a page yourself or press Stop to end playback.</p><div class="narration-buttons"><button id="narrationPlay" type="button">Read this page</button><button id="narrationPause" type="button" disabled>Pause</button><button id="narrationStop" type="button" disabled>Stop</button></div><p class="settings-note narration-status" id="narrationStatus" role="status">Ready to read. Voice choices depend on your device.</p></fieldset>
+    <fieldset><legend>Page palette</legend><div class="theme-grid" id="themeChoices">
+      <button data-theme="candlelight" style="--swatch:#f7e3bf">Candlelight</button><button data-theme="daylight" style="--swatch:#fffaf0">Daylight</button><button data-theme="midnight" style="--swatch:#252538">Midnight</button><button data-theme="rose" style="--swatch:#f5dfe3">Rose garden</button><button data-theme="sage" style="--swatch:#dfe8d6">Woodland</button><button data-theme="lavender" style="--swatch:#e9e1f3">Moonflower</button>
+    </div></fieldset>
+    <label class="setting-row" for="textSize">Text size <output id="textSizeValue">20 px</output></label><input id="textSize" type="range" min="16" max="32" step="1" value="20">
+    <label class="setting-row" for="textFont">Reading font</label><select id="textFont"><option value="storybook">Storybook serif</option><option value="oldbook">Old book</option><option value="georgia">Georgia</option><option value="palatino">Palatino</option><option value="sans">Clear sans serif</option></select>
+    <div class="color-settings"><label>Text color<input type="color" id="textColor" value="#432b33"></label><label>Page color<input type="color" id="paperColor" value="#f7e3bf"></label></div>
+    
+    <fieldset><legend>Atmosphere</legend><label class="check-row"><input id="turnSound" type="checkbox" checked> Page-turn sound</label><label class="check-row"><input id="turnAnimation" type="checkbox" checked> Page-curl animation</label><p class="settings-note">Your reading preferences stay on this device.</p></fieldset>
+    <button id="resetSettings" class="reset-button">Restore reader defaults</button>
+    </div>
+  </dialog>
+  <dialog id="artViewer" aria-label="Full-size illustration"><div class="viewer-toolbar"><button id="zoomOut" aria-label="Zoom out">−</button><output id="zoomValue">100%</output><button id="zoomIn" aria-label="Zoom in">+</button><button id="closeViewer" aria-label="Close illustration">Close ✕</button></div><div id="imageViewport" tabindex="0" aria-label="Illustration; scroll to explore when zoomed"><div id="imageCanvas"><img id="viewerImage" alt="" draggable="false"></div></div></dialog>
+  <audio id="fairytaleMusic" src="https://a-feraci.github.io/puzzle-maiden/assets/moonlit-garden.wav" loop preload="none"></audio><audio id="pageSound" src="https://a-feraci.github.io/puzzle-maiden/assets/page-turn.wav" preload="auto"></audio>
+  <p id="bookmarkStatus" class="sr-only" role="status"></p>
+  <p id="audioStatus" class="sr-only" role="status"></p>
+  <noscript><p>Please enable JavaScript to read this illustrated book.</p></noscript>
+</body></html>
